@@ -106,18 +106,49 @@
         </div>
       </main>
 
-      <aside aria-label="Sidebar">
-        <nav class="site-nav" aria-label="Thread">
-          <ul>
-            <li><a href="#">Create thread </a></li>
-            <li><a href="#">Thread name</a></li>
-            <li><a href="#">link</a></li>
-            <li><a href="#">save</a></li>
-          </ul>
-        </nav>
+      <aside>
+
+        <h1>VidLink - Create a Thread</h1>
+
+        <!-- Thread name input -->
+        <label for="thread-name">Thread Name</label>
+        <input type="text" id="thread-name"
+               placeholder="Enter thread name">
+
+        <br><br>
+
+        <!-- YouTube link input -->
+        <label for="video-link">YouTube Link</label>
+        <input type="url" id="video-link"
+               placeholder="Enter YouTube URL">
+
+        <button type="button" onclick="addVideo()">
+            Add Link
+        </button>
+
+        <!-- List of added videos -->
+        <h2>Videos in this Thread</h2>
+        <ol id="video-list"></ol>
+
+        <!-- Save and create thread buttons -->
+        <button type="button" onclick="saveThread()">
+            Save Thread
+        </button>
+
+        <button type="button" onclick="newThread()">
+            New Thread
+        </button>
+
+        <p id="status" role="status"></p>
+
+        <!-- Previously saved threads -->
+        <h2>Saved Threads</h2>
+        <ul id="saved-threads"></ul>
+    
       </aside>
 
     </div>
+    <script src="ibrahim-thread.js"></script>
 
   </body>
 
