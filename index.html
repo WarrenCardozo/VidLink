@@ -6,64 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8">
     <title>Youtube video Embedder</title>
-    
-    <style>
-    * { 
-      box-sizing: border-box; 
-    }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 8px; 
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    nav a {
-      display: block;
-      padding: 12px 16px;
-      border: 2px solid black;
-      color: black;
-      text-decoration: none;
-      text-align: center;
-    }
-    .vidviewer {
-      width: min(100%, 560px);
-      margin: 0 auto;
-      border: 2px solid black;
-    }
-    iframe {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      border: 0;
-    }
-    .content {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px;
-
-    }
-    main {
-    flex: 3 1 300px; 
-    min-width: 0;
-
-    }
-    aside {
-      flex: 1 1 180px;
-      border: 2px solid black;
-      padding: 12px;
-    }
-    </style>
-
-
+    <link rel="stylesheet" href="Prathyusha.css">
   </head>
 
   
   <body>
-    <header class="header"></header>
+    <header class="header">
+    <div>
+      <div class="brand">Learning Threads</div>
+      <div class="tagline">Learn your way, one video at a time.</div>
+    </div>
+    </header>
     <div class="content">
 
       <main>
@@ -149,6 +102,7 @@
 
     </div>
     <script src="ibrahim-thread.js"></script>
+    
 
   </body>
 
