@@ -147,6 +147,22 @@ function saveThread() {
     }
 }
 
+//Warren: Create a separate function for opening of a thread 
+//Warren: add loadThread(thread.videos) to push to view port referenced from -> vidLoader.js
+
+function openThread(index) {
+    const thread = threads[index];
+    currentThread = index;
+
+    document.getElementById("thread-name").value = thread.name;
+    document.getElementById("video-link").value = "";
+
+    videos = [...thread.videos]; //Warren: unpacks the videos in the thread 
+
+    displayVideos();  
+    loadThread(thread.videos);
+}
+
 // Display previously saved threads
 function displaySavedThreads() {
     const list = document.getElementById("saved-threads");
@@ -159,16 +175,9 @@ function displaySavedThreads() {
         button.textContent = thread.name;
 
         button.onclick = function() {
-            currentThread = index;
 
-            document.getElementById("thread-name").value =
-                thread.name;
-
-            document.getElementById("video-link").value = "";
-
-            videos = [...thread.videos];
-
-            displayVideos();
+            //Warren: Created separate function for creation of a thread to be reused  
+            openThread(index);
             showStatus("Saved thread opened.");
         };
 
