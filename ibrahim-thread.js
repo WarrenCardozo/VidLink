@@ -164,27 +164,63 @@ function openThread(index) {
 }
 
 // Display previously saved threads
+
+// Search saved threads by name
+function searchThreads() {
+    displaySavedThreads();
+}
+
+// Display saved threads and filter search results
 function displaySavedThreads() {
     const list = document.getElementById("saved-threads");
+    const searchInput = document.getElementById("thread-search");
+
+    // Get the search text
+    const searchText = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
     list.innerHTML = "";
 
-    threads.forEach(function(thread, index) {
+    // Find threads matching the search text
+    const filteredThreads = threads
+        .map(function(thread, index) {
+            return { thread: thread, index: index };
+        })
+        .filter(function(item) {
+            return item.thread.name
+                .toLowerCase()
+                .includes(searchText);
+        });
+
+    // Display message if no matching threads exist
+    if (filteredThreads.length === 0) {
         const item = document.createElement("li");
+        item.textContent = searchText
+            ? "No threads found."
+            : "No saved threads yet.";
+
+        list.appendChild(item);
+        return;
+    }
+
+    // Display matching threads
+    filteredThreads.forEach(function(item) {
+        const listItem = document.createElement("li");
         const button = document.createElement("button");
 
-        button.textContent = thread.name;
+        button.textContent = item.thread.name;
 
         button.onclick = function() {
-
-            //Warren: Created separate function for creation of a thread to be reused  
-            openThread(index);
+            openThread(item.index);
             showStatus("Saved thread opened.");
         };
 
-        item.appendChild(button);
-        list.appendChild(item);
+        listItem.appendChild(button);
+        list.appendChild(listItem);
     });
 }
+
 
 // Start a new thread
 function newThread() {
