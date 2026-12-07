@@ -97,6 +97,12 @@
           -->
           <div id="saved-section">
               <h2>Saved Threads</h2>
+                <input 
+                   type="text"
+                   id="thread-search"
+                   placeholder="Search saved threads..."
+                   oninput="searchThreads()"
+               >
               <ul id="saved-threads"></ul>
 
               <details id="import-section">
