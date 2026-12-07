@@ -172,3 +172,25 @@ button:hover {
     font-size: 21px;
     }
 }
+
+/* Search bar for saved threads */
+#thread-search {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 10px 0 15px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background-color: #1e293b;
+    color: #ffffff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#thread-search::placeholder {
+    color: #94a3b8;
+}
+
+#thread-search:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
