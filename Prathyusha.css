@@ -194,3 +194,22 @@ button:hover {
     outline: none;
     border-color: #38bdf8;
 }
+
+/* video-nav, button, and video-counter added by warren */
+.video-nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.video-nav button {
+    flex: 1;
+    max-width: 240px;
+    padding: 16px 24px;
+    font-size: 18px;
+}
+
+#video-counter {
+    margin: 0;
+    text-align: center;
+}
