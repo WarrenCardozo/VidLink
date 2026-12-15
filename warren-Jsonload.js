@@ -12,7 +12,7 @@ function showThreadEditor() {
   const btn = document.getElementById("create-thread-btn");
 
   editor.hidden = !editor.hidden; // only two states 
-  btn.textContent = editor.hidden ? "Create Thread" : "Close Thread"; // button text based on state
+  btn.textContent = editor.hidden ? "+ Create New Thread" : "Close Thread";
 }
 
 function showImportStatus(message) {

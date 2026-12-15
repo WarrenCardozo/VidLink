@@ -22,7 +22,11 @@ function loadThread(videoIds) {
 
 function showVideo() {
   const player = document.getElementById("player");
+  const videoNav = document.querySelector(".video-nav");
+
   player.hidden = false;
+  videoNav.hidden = false;
+
   player.src = "https://www.youtube.com/embed/" + currentVideos[currentIndex];
 
   document.getElementById("video-counter").textContent =
@@ -40,4 +44,18 @@ function previousVideo() {
 
   currentIndex = (currentIndex - 1 + currentVideos.length) % currentVideos.length;
   showVideo();
+}
+
+function clearVideoPlayer() {
+  currentVideos = [];
+  currentIndex = 0;
+
+  const player = document.getElementById("player");
+  const videoNav = document.querySelector(".video-nav");
+
+  player.src = "";
+  player.hidden = true;
+  videoNav.hidden = true;
+
+  document.getElementById("video-counter").textContent = "";
 }
