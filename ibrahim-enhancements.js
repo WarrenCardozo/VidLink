@@ -21,6 +21,13 @@
     const videoCount = document.createElement("p");
     videoCount.setAttribute("role", "status");
     videoList.before(videoCount);
+    // Remind users to save changes after reordering
+const saveReminder = document.createElement("p");
+
+saveReminder.textContent =
+    "Remember to save your thread after changing the video order.";
+
+videoList.before(saveReminder);
 
     // Local storage privacy information
     const privacy = document.createElement("p");
@@ -251,5 +258,85 @@
     // Initialise additional functionality
     displayVideos();
     displaySavedThreads();
+
+})();
+// Retrieve descriptive YouTube video titles
+(function () {
+    "use strict";
+
+    const videoList = document.getElementById("video-list");
+
+    if (!videoList) return;
+
+    const titleCache = new Map();
+
+    async function getVideoTitle(videoId) {
+
+        if (!titleCache.has(videoId)) {
+
+            const request = (async function () {
+                try {
+                    const videoUrl =
+                        "https://www.youtube.com/watch?v=" + videoId;
+
+                    const endpoint =
+                        "https://www.youtube.com/oembed?url=" +
+                        encodeURIComponent(videoUrl) +
+                        "&format=json";
+
+                    const response = await fetch(endpoint, {
+                        credentials: "omit"
+                    });
+
+                    if (!response.ok) return null;
+
+                    const data = await response.json();
+
+                    return typeof data.title === "string"
+                        ? data.title.trim()
+                        : null;
+
+                } catch {
+                    return null;
+                }
+            })();
+
+            titleCache.set(videoId, request);
+        }
+
+        return titleCache.get(videoId);
+    }
+
+    function displayVideoTitles() {
+
+        const links = videoList.querySelectorAll("li a");
+
+        links.forEach(async function (link, index) {
+
+            const url = new URL(link.href);
+            const videoId = url.searchParams.get("v");
+
+            if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || "")) {
+                return;
+            }
+
+            const title = await getVideoTitle(videoId);
+
+            if (!videoList.contains(link)) return;
+
+            link.textContent =
+                "Video " + (index + 1) + ": " +
+                (title || videoId);
+        });
+    }
+
+    const originalDisplayVideos = displayVideos;
+
+    displayVideos = function () {
+        originalDisplayVideos();
+        displayVideoTitles();
+    };
+
+    displayVideoTitles();
 
 })();
