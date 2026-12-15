@@ -1,6 +1,7 @@
 let videos = [];
 let threads = [];
 let currentThread = null;
+let selectedThreadIndexes = new Set();
 
 // Extract the video ID from a YouTube link
 function getVideoId(link) {
@@ -170,19 +171,17 @@ function searchThreads() {
     displaySavedThreads();
 }
 
-// Display saved threads and filter search results
+// Display saved threads with checkboxes and search filtering
 function displaySavedThreads() {
     const list = document.getElementById("saved-threads");
     const searchInput = document.getElementById("thread-search");
 
-    // Get the search text
     const searchText = searchInput
         ? searchInput.value.trim().toLowerCase()
         : "";
 
     list.innerHTML = "";
 
-    // Find threads matching the search text
     const filteredThreads = threads
         .map(function(thread, index) {
             return { thread: thread, index: index };
@@ -193,7 +192,6 @@ function displaySavedThreads() {
                 .includes(searchText);
         });
 
-    // Display message if no matching threads exist
     if (filteredThreads.length === 0) {
         const item = document.createElement("li");
         item.textContent = searchText
@@ -204,19 +202,46 @@ function displaySavedThreads() {
         return;
     }
 
-    // Display matching threads
     filteredThreads.forEach(function(item) {
         const listItem = document.createElement("li");
-        const button = document.createElement("button");
 
-        button.textContent = item.thread.name;
+        // Checkbox for selecting a thread
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = "thread-select-" + item.index;
+        checkbox.checked = selectedThreadIndexes.has(item.index);
+        checkbox.setAttribute(
+            "aria-label",
+            "Select " + item.thread.name + " for export"
+        );
 
-        button.onclick = function() {
+        checkbox.addEventListener("change", function() {
+            if (checkbox.checked) {
+                selectedThreadIndexes.add(item.index);
+            } else {
+                selectedThreadIndexes.delete(item.index);
+            }
+        });
+
+        // Label for checkbox
+         const label = document.createElement("label");
+         label.htmlFor = checkbox.id;
+         label.textContent = item.thread.name;
+
+        // Button to open the selected thread
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.textContent = "Open";
+
+        openButton.onclick = function() {
             openThread(item.index);
             showStatus("Saved thread opened.");
         };
 
-        listItem.appendChild(button);
+        listItem.appendChild(checkbox);
+        listItem.appendChild(label);
+        listItem.appendChild(openButton);
+
         list.appendChild(listItem);
     });
 }
@@ -229,7 +254,7 @@ function newThread() {
 
     videos = [];
     currentThread = null;
-
+    clearVideoPlayer();
     displayVideos();
     showStatus("New thread created.");
 }
@@ -261,4 +286,91 @@ try {
 
 } catch {
     showStatus("Unable to load saved threads.");
+}
+
+// Export selected threads as a JSON file
+function exportSelectedThreads() {
+    const status = document.getElementById("export-status");
+
+    if (selectedThreadIndexes.size === 0) {
+        status.textContent = "Please select at least one thread to export.";
+        return;
+    }
+
+    const selectedThreads = Array.from(selectedThreadIndexes)
+        .map(function(index) {
+            return threads[index];
+        })
+        .filter(Boolean);
+
+    const jsonData = JSON.stringify(selectedThreads, null, 2);
+
+    const blob = new Blob([jsonData], {
+        type: "application/json"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "learning-threads.json";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+    status.textContent =
+        selectedThreads.length + " thread(s) exported successfully.";
+}
+
+// Delete selected threads from Local Storage
+function deleteSelectedThreads() {
+    const status = document.getElementById("delete-status");
+
+    if (selectedThreadIndexes.size === 0) {
+        status.textContent = "Please select at least one thread to delete.";
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you sure you want to delete the selected threads?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    // Keep only threads that are not selected
+    const updatedThreads = threads.filter(function(thread, index) {
+        return !selectedThreadIndexes.has(index);
+    });
+
+    // Save the updated list before changing the current data
+    try {
+        localStorage.setItem(
+            "vidlinkThreads",
+            JSON.stringify(updatedThreads)
+        );
+    } catch {
+        status.textContent = "Unable to delete the selected threads.";
+        return;
+    }
+
+    threads = updatedThreads;
+    selectedThreadIndexes.clear();
+
+    // Reset the editor because the saved thread list has changed
+    currentThread = null;
+    clearVideoPlayer();
+    videos = [];
+
+document.getElementById("thread-name").value = "";
+document.getElementById("video-link").value = "";
+clearVideoPlayer();
+displayVideos();
+displaySavedThreads();
+
+    status.textContent = "Selected threads deleted successfully.";
 }

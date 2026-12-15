@@ -13,7 +13,7 @@
   <body>
     <header class="header">
     <div>
-      <div class="brand">Learning Threads</div>
+      <h1 class="brand">Learning Threads</h1>
       <div class="tagline">Learn your way, one video at a time.</div>
     </div>
     </header>
@@ -35,9 +35,9 @@
                 allowfullscreen>
             </iframe>
 
-            <p id="video-counter"role="status"></p>
+            <p id="video-counter" role="status"></p>
 
-            <div class="video-nav">
+            <div class="video-nav" hidden>
               <button type="button" id="previous-video-btn" onclick="previousVideo()">
                   Previous Video
               </button>
@@ -55,11 +55,17 @@
           <!--  Create Thread button
                 and thread editing   
           -->
-          <div id="create-section">
+         <div id="create-section">
 
-              <button type="button" id="create-thread-btn" onclick="showThreadEditor()">
-                  Create Thread
-              </button>
+    <h2 class="section-title">Create Thread</h2>
+
+    <p class="section-description">
+        Start a new learning collection
+    </p>
+
+    <button type="button" id="create-thread-btn" onclick="showThreadEditor()">
+        + Create New Thread
+    </button>
 
               <!-- open/close element -->
               <div id="thread-editor" hidden>
@@ -99,13 +105,35 @@
           -->
           <div id="saved-section">
               <h2>Saved Threads</h2>
-                <input 
-                   type="text"
-                   id="thread-search"
-                   placeholder="Search saved threads..."
-                   oninput="searchThreads()"
-               >
-              <ul id="saved-threads"></ul>
+                <p class="section-description">
+        Find and open your collections
+    </p>
+                <label for="thread-search">Search saved threads</label>
+           <input 
+            type="text"
+            id="thread-search"
+            placeholder="Search saved threads..."
+            oninput="searchThreads()"
+           >
+
+<p class="selection-help">
+    Select the threads you want to export.
+</p>
+
+<button type="button" id="export-selected-btn"
+        onclick="exportSelectedThreads()">
+    Export Selected Threads as JSON
+</button>
+
+<button type="button" id="delete-selected-btn"
+        onclick="deleteSelectedThreads()">
+    Delete Selected Threads
+</button>
+
+<p id="export-status" role="status"></p>
+<p id="delete-status" role="status"></p>
+
+<ul id="saved-threads"></ul>
 
               <details id="import-section">
 
@@ -128,7 +156,7 @@
     <script src="ibrahim-thread.js"></script>
     <script src="warren-vidLoader.js"></script>
     <script src="warren-Jsonload.js"></script>
-    <script src="ibrahim-enhancements.js"></script>
+    
 
   </body>
 
