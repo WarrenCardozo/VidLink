@@ -174,52 +174,6 @@ videoList.before(saveReminder);
                 " (" + entry.thread.videos.length + " videos) "
             );
 
-            const deleteButton = makeButton("Delete", function () {
-
-                if (!confirm(
-                    "Delete saved thread: " + entry.thread.name + "?"
-                )) {
-                    return;
-                }
-
-                const updated = threads.filter(function (_, i) {
-                    return i !== entry.index;
-                });
-
-                try {
-
-                    localStorage.setItem(
-                        "vidlinkThreads",
-                        JSON.stringify(updated)
-                    );
-
-                } catch {
-
-                    showStatus("Unable to delete the thread.");
-                    return;
-                }
-
-                threads = updated;
-
-                if (currentThread === entry.index) {
-
-                    currentThread = null;
-
-                } else if (
-                    currentThread !== null &&
-                    currentThread > entry.index
-                ) {
-                    currentThread--;
-                }
-
-                displaySavedThreads();
-
-                showStatus(
-                    "Saved thread deleted. Any open editor draft is retained."
-                );
-            });
-
-            row.append(deleteButton);
         });
     };
 
